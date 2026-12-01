@@ -33,6 +33,40 @@
 | ⭐ **Freelance** | 5-star rated on Fiverr and Freelancer.com |
 | 🌍 **Languages** | Arabic (native), English (fluent) |
 
+## 🧑‍💻 For engineers: how I build
+
+The short version of my engineering approach, for anyone who wants to read past the pitch. Each project below lists its full stack, and the whole toolkit is under Skills.
+
+**Skillably: request path, top to bottom**
+
+```mermaid
+flowchart TD
+    client["Flutter app · Next.js 15 web"] --> edge["Nginx"]
+    edge --> api["Django 6.0 ASGI · DRF · Channels (WebSockets)"]
+    api --> async["Celery worker + beat · RabbitMQ"]
+    adapty["Adapty webhooks"] -.-> async
+    async --> data[("PostgreSQL · Redis cache")]
+```
+
+**Autobots: what happens to each incoming event**
+
+```mermaid
+flowchart LR
+    meta["Meta webhook"] --> ingest["Django receiver<br/>200 OK in under 50 ms"]
+    ingest --> queue["RabbitMQ<br/>via Kombu"]
+    queue --> worker["Celery worker"]
+    worker --> gpt["OpenAI GPT"]
+    gpt --> reply["Graph API reply"]
+```
+
+- 🧱 **Layered mobile code.** Flutter on Clean Architecture and BLoC in every project, with GetIt for dependency injection and go_router for navigation, so the apps stay easy to maintain and scale.
+- ⚡ **Real time without blocking requests.** Django 6.0 on ASGI with Channels for WebSockets; Celery runs the slow work and django-celery-beat schedules the rest.
+- 📥 **Ingest first, process later.** Webhook receivers acknowledge and enqueue: Meta gets a 200 OK in under 50 ms, and RabbitMQ (via Kombu) feeds Celery workers. Svix manages the webhooks.
+- 🧩 **Clear domain boundaries.** Clean Architecture and DDD entities such as `FacebookPageWebhookEventEntity` keep third-party API payloads apart from database models, which cut integration bugs.
+- 🗄️ **Caching and offline use.** A custom DRF generic-view mixin caches per user in Redis; the Flutter apps cache with Hive and Dio so they keep working offline, and ML Kit runs on the device.
+- 🐳 **One-file deploys.** Django, Celery worker and beat, Redis, RabbitMQ, Nginx and PostgreSQL run from a single `compose.yaml` with automated deploy scripts.
+- 🔭 **Visibility and tests.** Sentry, PostHog, Mixpanel and Talker show what happens in production; `bloc_test`, `mocktail` and unit tests cover the logic.
+
 ## 💼 Experience
 
 ### 🏛️ Lead Mobile Software Developer
@@ -155,10 +189,12 @@ Makes sure no customer on Facebook or Instagram is left waiting: campaign-driven
 
 🧑‍💻 **Portfolio website:** live at **[husamfathi.netlify.app](https://husamfathi.netlify.app/)**. The source is in [HusamFathi/portfolio](https://github.com/HusamFathi/portfolio), built with
 
-![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-61DAFB?logo=react&logoColor=black)
+![TanStack Router](https://img.shields.io/badge/TanStack_Router-000000)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?logo=tailwindcss&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Bun](https://img.shields.io/badge/Bun-000000?logo=bun&logoColor=white)
 
 <div align="center">
 
