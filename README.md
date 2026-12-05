@@ -8,7 +8,7 @@
 
 *You bring the idea. I carry it all the way to launch.*
 
-[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-husamfathi.netlify.app-0f766e?style=for-the-badge)](https://husamfathi.netlify.app/)
+[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-husamfathi.vercel.app-0f766e?style=for-the-badge)](https://husamfathi.vercel.app/)
 [![Download CV](https://img.shields.io/badge/📄_Download_CV-PDF-e11d48?style=for-the-badge)](https://github.com/HusamFathi/portfolio/raw/main/public/Husam_Fathi_ALQidray_CV_2026.pdf)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/husam-f-alqidray-6ab362219/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HusamFathi)
@@ -187,7 +187,7 @@ Makes sure no customer on Facebook or Instagram is left waiting: campaign-driven
 
 ---
 
-🧑‍💻 **Portfolio website:** live at **[husamfathi.netlify.app](https://husamfathi.netlify.app/)**. The source is in [HusamFathi/portfolio](https://github.com/HusamFathi/portfolio), built with
+🧑‍💻 **Portfolio website:** live at **[husamfathi.vercel.app](https://husamfathi.vercel.app/)**. The source is in [HusamFathi/portfolio](https://github.com/HusamFathi/portfolio), built with
 
 ![React](https://img.shields.io/badge/React_19-61DAFB?logo=react&logoColor=black)
 ![TanStack Router](https://img.shields.io/badge/TanStack_Router-000000)
